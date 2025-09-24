@@ -1,0 +1,81 @@
+# Default application configuration
+# TODO: Applications are a work in progress. This is safe to ignore for now.
+applications:
+  - id: "app"
+    name: "Default Application"
+    description: "Default application for testing"
+    privacyKeys:
+      - "default-key"
+      - "public"
+      - "priv"
+
+# NOTE: this will almost certainly *not* work on your machine without some tweaking of the `command`'s for each agent
+
+# Registry of agents we can orchestrate
+registry:
+  kyc-agent:
+    options: []
+    runtime:
+      type: "executable"
+      command: ["bash", "-c", "cd ../Coral-KYCmatch-agent && node dist/bundle.js"]
+      environment: []
+
+  deviceloc-agent:
+    options: []
+    runtime:
+      type: "executable"
+      command: ["bash", "-c", "cd ../Coral-Devicelocation-agent && node dist/bundle.js"]
+      environment: []
+      
+  devicestat-agent:
+    options: []
+    runtime:
+      type: "executable"
+      command: ["bash", "-c", "cd ../Coral-Devicestatus-agent && node dist/bundle.js"]
+      environment: []
+
+  simswap-agent:
+    options: []
+    runtime:
+      type: "executable"
+      command: ["bash", "-c", "cd ../Coral-Simswap-agent && node dist/bundle.js"]
+      environment: []
+
+  interface-agent:
+    options:
+      - name: "MODEL_API_KEY"
+        type: "string"
+        description: "API key for the model provider"
+      - name: "MODEL_NAME"
+        type: "string"
+        description: "What model to use (e.g 'gpt-4.1')"
+        default: "gpt-4.1"
+      - name: "MODEL_PROVIDER"
+        type: "string"
+        description: "What model provider to use (e.g 'openai', etc)"
+        default: "openai"
+      - name: "MODEL_MAX_TOKENS"
+        type: "string"
+        description: "Max tokens to use"
+        default: 16000
+      - name: "MODEL_TEMPERATURE"
+        type: "string"
+        description: "What model temperature to use"
+        default: "0.3"
+
+    runtime:
+      type: "executable"
+      command: ["bash", "-c", "/home/azureuser/pranav/telecomMAS/test/Coral-Interface-Agent/run_agent.sh main.py"]
+      environment:
+        - option: "MODEL_API_KEY"
+        - option: "MODEL_NAME"
+        - option: "MODEL_PROVIDER"
+        - option: "MODEL_MAX_TOKENS"
+        - option: "MODEL_TEMPERATURE"
+
+
+# Uncomment to configure an external application source
+# applicationSource:
+#   type: "http"
+#   url: "https://example.com/applications"
+#   refreshIntervalSeconds: 3600
